@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arc-integrations"
+version = "0.1.1"
+description = "ARC inside the frameworks agents are built with: Failure Hook adapters and take_value tools for LangChain and CrewAI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "arc-failure-hook>=0.1.1",
+    "arc-values>=1.0.0",
+    "langchain-core>=0.3",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+crewai = ["crewai>=0.100"]
+langchain-agents = ["langchain>=1.0"]
+# The MCP server is developed against the 1.x SDK line: crewai
+# requires mcp <2, and mcp 2.3.0's experimental module is
+# internally inconsistent. See FLOW-CODE.md section 6.
+mcp-server = ["mcp>=1.30,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
