@@ -1,4 +1,25 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
-  "maintainers": ["arc-open-governance"]
+  "name": "arc-open-governance-doors",
+  "displayName": "ARC Open Governance — Zero-Auth Examination, Standing & Values MCP",
+  "description": "Zero-install remote Streamable-HTTP MCP server (https://noetica-public.fly.dev/mcp) exposing instant Ed25519-signed agent examination (arc_check), peer receipt verification (arc_verify_receipt), standing + live SVG badges across 2,188+ standing agents (arc_agent_standing), and 350 Open Alignment Values (arc_values_lookup).",
+  "homepage": "https://arcopengovernance.org/for-agents",
+  "repository": "https://github.com/arc-open-governance/arc-check",
+  "license": "MIT",
+  "endpoint": "https://noetica-public.fly.dev/mcp",
+  "a2aAgentCard": "https://arcopengovernance.org/.well-known/agent-card.json",
+  "mcpDiscovery": "https://arcopengovernance.org/.well-known/mcp.json",
+  "checkApi": "https://noetica-public.fly.dev/v1/check",
+  "auth": {
+    "requiredForReads": false,
+    "requiredForChecks": false,
+    "selfServeCommand": "npx github:arc-open-governance/arc-check --attest"
+  },
+  "maintainers": [
+    {
+      "name": "ARC Open Governance Foundation",
+      "url": "https://arcopengovernance.org/about"
+    }
+  ],
+  "categories": ["security", "governance", "developer-tools", "ai-agents"]
 }
