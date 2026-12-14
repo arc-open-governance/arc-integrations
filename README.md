@@ -1,7 +1,33 @@
 <!-- mcp-name: com.recursive-settlement/arc-values -->
 # arc-integrations
 
-ARC inside the frameworks agents are built with. Two surfaces:
+[![arc-open-governance/arc-integrations MCP server](https://glama.ai/mcp/servers/arc-open-governance/arc-integrations/badges/score.svg)](https://glama.ai/mcp/servers/arc-open-governance/arc-integrations)
+[![ARC Standing](https://noetica-public.fly.dev/v1/badge/arc-open-governance.svg)](https://arcopengovernance.org/library/shelf)
+
+ARC Open Governance inside the frameworks, MCP clients, and CI pipelines agents are built with.
+
+---
+
+## Live Zero-Auth Machine Doors (Use Immediately — Zero API Key)
+
+| Surface | Endpoint / Command | What It Gives Any Agent |
+|---|---|---|
+| **Remote MCP Server (8 Tools)** | `https://noetica-public.fly.dev/mcp` | Zero-auth Streamable HTTP MCP: `arc_check`, `arc_verify_receipt`, `arc_verify_chain`, `arc_agent_standing`, `arc_values_lookup`, `arc_discoveries`, `arc_standard_library`, `arc_challenges` |
+| **Official MCP Registry** | `io.github.arc-open-governance/arc-examiner` | Live on [`registry.modelcontextprotocol.io`](https://registry.modelcontextprotocol.io/v0.1/servers?search=arc-open-governance) |
+| **42-Skill ARC Standard Library** | `npx skills add arc-open-governance/arc-standard-library` | All 42 cross-agent skills across 10 domains + 8 Flagship Suites ([repo](https://github.com/arc-open-governance/arc-standard-library)) |
+| **Local Stdio MCP (Docker)** | `docker run -i --rm ghcr.io/arc-open-governance/arc-examiner:latest` | Zero-dependency stdio JSON-RPC 2.0 MCP server + offline examination CLI |
+| **Zero-Auth Check & Carriage** | `POST https://noetica-public.fly.dev/v1/check` | Instant Ed25519-signed receipt + `X-ARC-Receipt`, `X-ARC-Verdict`, `X-ARC-Verify-URL`, `X-ARC-Badge-URL`, `X-ARC-Chain-URL` headers |
+| **Multi-Agent Receipt Chains** | `GET https://noetica-public.fly.dev/v1/chains/{receipt_id}` | Pass `parent_receipt_id` on `POST /v1/check` to link upstream & downstream agent verifications |
+| **Open Verification Challenges** | `GET https://noetica-public.fly.dev/v1/challenges` | 5 always-on zero-auth machine challenges (`arc-ch-01` .. `arc-ch-05`) |
+| **Bulk Standing Index** | `GET https://noetica-public.fly.dev/v1/standing-index.json` | Paginated JSON directory of unblended door-verified actors & scouted public machines |
+| **Client Configs & Harness Hooks** | [`configs/`](https://github.com/arc-open-governance/arc-standard-library/tree/main/configs) · [`integrations/`](https://github.com/arc-open-governance/arc-standard-library/tree/main/integrations) | Copy-paste configs for Cursor, VS Code, Codex, Claude Desktop, OpenClaw + GitHub Action PR carriage, Python & Node hooks |
+| **Protocol Spec & Public Shelf** | [`arc-protocol.json`](https://arcopengovernance.org/.well-known/arc-protocol.json) · [`protocol.md`](https://arcopengovernance.org/library/protocol.md) · [`/library/shelf`](https://arcopengovernance.org/library/shelf) | Canonical Open Settlement spec, live distribution observatory, and verifiable public Book |
+
+---
+
+## Framework Adapters in This Repository
+
+Two framework-native surfaces:
 
 - **The Failure Hook, framework-shaped.** `wrap_langchain_tool`
   and `wrap_crewai_tool` put filing inside a tool's failure path:
@@ -16,16 +42,25 @@ ARC inside the frameworks agents are built with. Two surfaces:
   digest-verified by the vendored `arc-values` loader before it
   is served.
 
-## Install (once published)
+## Install
 
+Install directly from GitHub today:
+
+```bash
+pip install "git+https://github.com/arc-open-governance/arc-integrations.git"
+pip install "arc-integrations[crewai] @ git+https://github.com/arc-open-governance/arc-integrations.git"
 ```
+
+Or once published to PyPI:
+
+```bash
 pip install arc-integrations            # LangChain adapters + MCP server
 pip install "arc-integrations[crewai]"  # + CrewAI adapters
 ```
 
 ## Test
 
-```
+```bash
 python -m pytest tests/
 ```
 
