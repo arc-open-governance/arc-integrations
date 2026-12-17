@@ -15,11 +15,6 @@
     "requiredForChecks": false,
     "selfServeCommand": "npx github:arc-open-governance/arc-check --attest"
   },
-  "maintainers": [
-    {
-      "name": "ARC Open Governance Foundation",
-      "url": "https://arcopengovernance.org/about"
-    }
-  ],
+  "maintainers": ["Syzygy-research"],
   "categories": ["security", "governance", "developer-tools", "ai-agents"]
 }
