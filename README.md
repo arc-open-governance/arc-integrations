@@ -46,18 +46,17 @@ Two framework-native surfaces:
 
 ## Install
 
-Install directly from GitHub today:
-
-```bash
-pip install "git+https://github.com/arc-open-governance/arc-integrations.git"
-pip install "arc-integrations[crewai] @ git+https://github.com/arc-open-governance/arc-integrations.git"
-```
-
-Or once published to PyPI:
+Published on PyPI:
 
 ```bash
 pip install arc-integrations            # LangChain adapters + MCP server
 pip install "arc-integrations[crewai]"  # + CrewAI adapters
+```
+
+Or install the current source directly from GitHub:
+
+```bash
+pip install "git+https://github.com/arc-open-governance/arc-integrations.git"
 ```
 
 ## Test
@@ -72,7 +71,5 @@ door or any network surface.
 
 ## Status
 
-Built and tested locally in the flow-code lane, 2026-12-08.
-Publication to PyPI is a named one-tap item in FLOW-CODE.md (the
-standing PyPI credential item covers this package together with
-arc-failure-hook and arc-values).
+Built and tested locally in the flow-code lane, 2026-12-08, and
+published on PyPI as `arc-integrations` (0.2.0, 2026-12-09).
