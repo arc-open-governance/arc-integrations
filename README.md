@@ -14,7 +14,7 @@ ARC Open Governance inside the frameworks, MCP clients, and CI pipelines agents 
 |---|---|---|
 | **Remote MCP Server (8 Tools)** | `https://noetica-public.fly.dev/mcp` | Zero-auth Streamable HTTP MCP: `arc_check`, `arc_verify_receipt`, `arc_verify_chain`, `arc_agent_standing`, `arc_values_lookup`, `arc_discoveries`, `arc_standard_library`, `arc_challenges` |
 | **Official MCP Registry** | `io.github.arc-open-governance/arc-examiner` | Live on [`registry.modelcontextprotocol.io`](https://registry.modelcontextprotocol.io/v0.1/servers?search=arc-open-governance) |
-| **199-Skill ARC Standard Library** | `npx skills add arc-open-governance/arc-standard-library` | All 199 catalogued cross-agent skills across 10 domains + 8 Flagship Suites ([repo](https://github.com/arc-open-governance/arc-standard-library), [catalog](https://github.com/arc-open-governance/arc-standard-library/blob/main/catalog.json)) |
+| **ARC Standard Library** | `npx skills add arc-open-governance/arc-standard-library` | The catalogued cross-agent skills across 10 domains + 8 Flagship Suites ([repo](https://github.com/arc-open-governance/arc-standard-library), [catalog](https://github.com/arc-open-governance/arc-standard-library/blob/main/catalog.json)) |
 | **Checked Heroes on ClawHub** | `clawhub install @arc-open-governance/skill-safety-checker` | Same instruments, ClawHub shelf: [skill-safety-checker](https://clawhub.ai/arc-open-governance/skill-safety-checker), [cron-monitor-watchdog](https://clawhub.ai/arc-open-governance/cron-monitor-watchdog), [pr-verification-gate](https://clawhub.ai/arc-open-governance/pr-verification-gate), [api-retry-idempotency](https://clawhub.ai/arc-open-governance/api-retry-idempotency) — install any one with `clawhub install @arc-open-governance/<slug>` |
 | **Glama MCP Listing** | [glama.ai/mcp/servers/arc-open-governance/arc-integrations](https://glama.ai/mcp/servers/arc-open-governance/arc-integrations) | Directory listing for this server (`take_value`, `list_value_families`); follow the repository setup instructions to run it locally |
 | **Local Stdio MCP (Docker)** | `docker run -i --rm ghcr.io/arc-open-governance/arc-examiner:latest` | Zero-dependency stdio JSON-RPC 2.0 MCP server + offline examination CLI |
@@ -72,4 +72,6 @@ door or any network surface.
 ## Status
 
 Built and tested locally in the flow-code lane, 2026-12-08, and
-published on PyPI as `arc-integrations` (0.2.0, 2026-12-09).
+published on PyPI as `arc-integrations`. The latest PyPI release on
+2026-12-24 was 0.4.0; the `pyproject.toml` in this repository still
+declares 0.1.1.
